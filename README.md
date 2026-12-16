@@ -278,17 +278,25 @@ Validate scanning using the official demo.
 Ensure secure localhost communication.
 Address Chromium local-network access restrictions.
 
-Installer
-https://www.dynamsoft.com/web-twain/docs/faq/download-virtual-scanner-for-testing.html
-https://download2.dynamsoft.com/Demo/DWT/Resources/dist/19.5.1/DynamicWebTWAINServiceSetup.msi
-
-Demo 
-https://demo.dynamsoft.com/web-twain/
-SSL
-https://www.dynamsoft.com/web-twain/docs/faq/change-dynamsoft-service-certificate.html
-Iframe
-https://www.dynamsoft.com/web-twain/docs/faq/chromium-142-local-network-access-issue.html#if-running-inside-an-iframe
 Verify iframe permissions when embedding the scanning component.
 Test the complete CVR document scanning and upload workflow.
 
 This documentation can serve as a starting point for the CVR development, QA, and environment support teams.
+
+
+Installer
+
+https://www.dynamsoft.com/web-twain/docs/faq/download-virtual-scanner-for-testing.html
+https://download2.dynamsoft.com/Demo/DWT/Resources/dist/19.5.1/DynamicWebTWAINServiceSetup.msi
+
+Demo 
+
+https://demo.dynamsoft.com/web-twain/
+
+SSL
+
+https://www.dynamsoft.com/web-twain/docs/faq/change-dynamsoft-service-certificate.html
+
+Iframe
+https://www.dynamsoft.com/web-twain/docs/faq/chromium-142-local-network-access-issue.html#if-running-inside-an-iframe
+
