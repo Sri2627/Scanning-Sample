@@ -1,1 +1,1 @@
-self.__DYNAMIC_CSS_MANIFEST="[]";
+self.__DYNAMIC_CSS_MANIFEST='["static/css/d2019a6b636faa6b.css"]';

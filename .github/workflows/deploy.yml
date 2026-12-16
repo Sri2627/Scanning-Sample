@@ -1,8 +1,8 @@
-name: Deploy React app to GitHub Pages
+name: Deploy static site to GitHub Pages
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,12 +11,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DWT_KEY: ${{ vars.DWT_KEY || vars.NEXT_PUBLIC_DWT_PRODUCT_KEY || vars.VITE_DWT_LICENSE }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,12 +27,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
       - name: Build static site
         run: npm run build
-        env:
-          VITE_DWT_LICENSE: ${{ vars.VITE_DWT_LICENSE || vars.NEXT_PUBLIC_DWT_PRODUCT_KEY }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
