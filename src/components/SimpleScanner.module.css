@@ -1,111 +1,584 @@
-.simpleScanner {
+.app {
+  min-height: 100vh;
+  color: #24292f;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.appHeader {
   box-sizing: border-box;
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 0 24px;
-  color: #222;
-  font-family: Arial, sans-serif;
-}
-
-.simpleScanner h1 {
-  margin: 0;
-  font-size: 30px;
-}
-
-.scannerHelp,
-.scannerNote {
-  color: #5f6368;
-}
-
-.scannerControls,
-.scannerOptions {
+  height: 64px;
   display: flex;
   align-items: center;
+  gap: 30px;
+  padding: 0 24px;
+  border-bottom: 1px solid #d5d9de;
+}
+
+.appTitle {
+  min-width: 180px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.stepChoice {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  padding: 0 28px;
+  border-left: 1px solid #d5d9de;
+}
+
+.stepChoice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.stepChoice input {
+  accent-color: #2475e8;
+}
+
+.headerStatus {
+  margin-left: auto;
+  overflow: hidden;
+  color: #68717b;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(350px, 38%) minmax(0, 1fr);
+  min-height: calc(100vh - 64px);
+  border-bottom: 1px solid #d5d9de;
+}
+
+.documentList {
+  min-width: 0;
+  border-right: 1px solid #cfd3d8;
+}
+
+.documentListHeader {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 0 18px;
+  border-bottom: 1px solid #d5d9de;
+}
+
+.documentListHeader h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 0 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.documentListHeader h1 span {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: #2475e8;
+  color: #fff;
+  font-size: 11px;
+}
+
+.textAction {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2475e8;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.textAction input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.documentRows {
+  display: grid;
+  align-content: start;
+}
+
+.documentRow {
+  display: grid;
+  grid-template-columns: 24px 64px minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
-  margin: 18px 0;
+  min-height: 88px;
+  padding: 8px 18px;
+  border: 0;
+  border-bottom: 1px solid #e3e5e8;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
 }
 
-.scannerControls select {
-  min-width: 260px;
+.documentRowSelected {
+  background: #dceafa;
 }
 
-.scannerControls select,
-.scannerControls button,
-.scannerOptions button {
-  min-height: 38px;
-  padding: 8px 12px;
+.documentCheck {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #777;
+  border-radius: 2px;
+}
+
+.documentIcon {
+  display: grid;
+  width: 60px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid #c4cbd3;
+  color: #434b54;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.documentRowText {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.documentRowText strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.documentRowText small {
+  color: #66717c;
+}
+
+.documentRowText em {
+  width: max-content;
+  padding: 3px 9px;
+  border: 1px solid #2475e8;
+  border-radius: 14px;
+  color: #155ebd;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.documentViewer {
+  display: grid;
+  grid-template-rows: 54px 54px minmax(260px, 1fr) auto;
+  min-width: 0;
+}
+
+.documentName {
+  overflow: hidden;
+  padding: 14px 18px;
+  border-bottom: 1px solid #d5d9de;
+  font-size: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.documentToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border-bottom: 1px solid #d5d9de;
+  background: #f5f6f7;
+}
+
+.documentToolbar button,
+.previewToolbar button {
+  border: 0;
+  background: transparent;
+  color: #4b535c;
+  cursor: pointer;
   font: inherit;
 }
 
-.scannerOptions label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.documentToolbar button:disabled,
+.previewToolbar button:disabled {
+  color: #a4a8ad;
+  cursor: default;
 }
 
-.scanButton {
+.documentCanvas {
+  display: grid;
+  min-height: 260px;
+  overflow: hidden;
+  place-items: center;
+  background: #dedede;
+}
+
+.documentCanvas img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.documentCanvas p {
+  color: #69717a;
+}
+
+.documentDetails {
+  min-height: 88px;
+  padding: 10px 18px;
+  border-top: 1px solid #d5d9de;
+}
+
+.documentDetails h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.documentDetails p {
+  margin: 6px 0;
+  color: #66717c;
+}
+
+.documentDetails strong {
+  color: #24292f;
+}
+
+.pdfFrame {
+  grid-row: 2 / -1;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
   border: 0;
-  border-radius: 4px;
-  background: #e87500;
-  color: #fff;
-  cursor: pointer;
-  font-weight: 700 !important;
+  background: #e5e5e5;
 }
 
-.scanButton:disabled {
+.modalBackdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  padding: 16px;
+  place-items: center;
+  background: rgb(0 0 0 / 48%);
+}
+
+.scanDialog {
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr) 76px;
+  width: min(1250px, 100%);
+  height: min(740px, 100%);
+  overflow: hidden;
+  border: 1px solid #d7d9dc;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 24%);
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  border-bottom: 1px solid #d5d9de;
+}
+
+.dialogHeader h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.closeButton {
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #606870;
+  cursor: pointer;
+  font-size: 28px;
+}
+
+.dialogBody {
+  display: grid;
+  grid-template-columns: 330px 220px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.scanSettings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  padding: 22px 26px;
+  border-right: 1px solid #d5d9de;
+}
+
+.fieldLabel {
+  margin-bottom: -6px;
+  color: #5f6872;
+  font-size: 13px;
+}
+
+.sourceField {
+  display: flex;
+  gap: 8px;
+}
+
+.sourceField select,
+.selectField select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 6px 12px;
+  border: 1px solid #b9bec4;
+  border-radius: 9px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+}
+
+.sourceField button {
+  width: 44px;
+  border: 1px solid #b9bec4;
+  border-radius: 8px;
+  background: #fff;
+  color: #505962;
+  cursor: pointer;
+  font-size: 21px;
+}
+
+.scanSettings h3,
+.pageSidebar h3 {
+  margin: 6px 0 0;
+  font-size: 19px;
+}
+
+.selectField {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+
+.selectField span {
+  z-index: 1;
+  padding-left: 12px;
+  color: #69717a;
+  font-size: 12px;
+}
+
+.selectField select {
+  margin-top: -18px;
+  padding-top: 20px;
+}
+
+.checkField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px;
+  font-size: 14px;
+}
+
+.checkField input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2475e8;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.primaryButton {
+  margin-top: 4px;
+  background: #2475e8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.primaryButton:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
 
-.scannerStatus {
-  min-height: 24px;
-  margin: 18px 0 10px;
+.secondaryButton {
+  background: #eef0f2;
+  color: #303942;
 }
 
-.preview {
-  margin-top: 24px;
-  padding: 18px;
-  border: 1px solid #c8c8c8;
-  border-radius: 4px;
-  background: #f5f5f5;
+.secondaryButton:disabled {
+  color: #999;
+  cursor: not-allowed;
 }
 
-.preview h2 {
-  margin: 0 0 14px;
-  font-size: 20px;
+.pageSidebar {
+  min-width: 0;
+  overflow: auto;
+  padding: 24px 10px;
+  border-right: 1px solid #d5d9de;
 }
 
-.previewEmpty {
-  margin: 0;
-  color: #5f6368;
+.pageSidebar h3 {
+  margin: 2px 10px 12px;
 }
 
-.previewPages {
+.noPages {
+  margin: 0 10px;
+  color: #7a828a;
+  font-size: 14px;
+}
+
+.pageThumbnails {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 16px;
+  gap: 8px;
 }
 
-.previewPage {
-  margin: 0;
-  padding: 10px;
-  border: 1px solid #ddd;
+.pageThumbnail {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
   background: #fff;
+  color: #424a52;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
 }
 
-.previewImage {
-  display: block;
+.pageThumbnailSelected {
+  border-color: #2475e8;
+  background: #eef5ff;
+}
+
+.pageThumbnail img {
   width: 100%;
-  max-height: 760px;
+  height: 116px;
   object-fit: contain;
-  background: #fff;
+  background: #f0f0f0;
 }
 
-.previewPage figcaption {
-  margin-top: 8px;
-  color: #5f6368;
+.pageThumbnail span {
   font-size: 13px;
+}
+
+.scanPreview {
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.previewToolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 0 14px;
+  border-bottom: 1px solid #d5d9de;
+  white-space: nowrap;
+}
+
+.previewToolbar button {
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.previewToolbar button:first-child,
+.previewToolbar button:nth-child(3) {
+  font-size: 24px;
+}
+
+.toolbarSpacer {
+  flex: 1;
+}
+
+.previewCanvas {
+  display: grid;
+  min-height: 0;
+  overflow: auto;
+  place-items: center;
+  background: #dedede;
+}
+
+.previewCanvas img {
+  display: block;
+  max-width: 88%;
+  max-height: 92%;
+  object-fit: contain;
+  transition: transform 160ms ease;
+}
+
+.previewCanvas p {
+  color: #747b82;
+}
+
+.dialogFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  border-top: 1px solid #d5d9de;
+}
+
+.dialogFooter p {
+  overflow: hidden;
+  color: #555d65;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dialogFooter > div {
+  display: flex;
+  gap: 10px;
+}
+
+.cancelButton,
+.attachButton {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.cancelButton {
+  border: 1px solid #d5d9de;
+  background: #fff;
+  color: #2475e8;
+  cursor: pointer;
+}
+
+.attachButton {
+  border: 0;
+  background: #2475e8;
+  color: #fff;
+  cursor: pointer;
+}
+
+.attachButton:disabled {
+  background: #eef0f2;
+  color: #999;
+  cursor: not-allowed;
 }
 
 .dwtHost {
@@ -119,19 +592,128 @@
   pointer-events: none;
 }
 
-.scannerNote {
-  margin-top: 12px;
-  font-size: 13px;
+@media (max-width: 1000px) {
+  .dialogBody {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .pageSidebar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-height: 170px;
+    border-top: 1px solid #d5d9de;
+    border-right: 0;
+  }
+
+  .pageThumbnails {
+    display: flex;
+  }
+
+  .pageThumbnail {
+    flex: 0 0 125px;
+  }
+
+  .scanPreview {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
-@media (max-width: 600px) {
-  .simpleScanner {
-    margin: 24px auto;
+@media (max-width: 680px) {
+  .appHeader {
+    gap: 12px;
+    padding: 0 14px;
+  }
+
+  .appTitle {
+    min-width: auto;
+    font-size: 16px;
+  }
+
+  .stepChoice {
+    gap: 8px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .headerStatus {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .documentList {
+    border-right: 0;
+  }
+
+  .documentViewer {
+    min-height: 520px;
+    border-top: 1px solid #d5d9de;
+  }
+
+  .modalBackdrop {
+    padding: 8px;
+  }
+
+  .scanDialog {
+    grid-template-rows: 58px minmax(0, 1fr) 64px;
+    height: calc(100vh - 16px);
+    border-radius: 8px;
+  }
+
+  .dialogHeader {
     padding: 0 16px;
   }
 
-  .scannerControls select {
-    flex: 1;
-    min-width: 180px;
+  .dialogHeader h2 {
+    font-size: 20px;
+  }
+
+  .dialogBody {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .scanSettings {
+    overflow: visible;
+    padding: 14px 16px;
+    border-right: 0;
+  }
+
+  .pageSidebar {
+    order: 2;
+    flex: 0 0 145px;
+    max-height: none;
+    padding: 12px 10px;
+    border-top: 1px solid #d5d9de;
+    border-bottom: 1px solid #d5d9de;
+  }
+
+  .scanPreview {
+    order: 3;
+    flex: 1 0 360px;
+  }
+
+  .previewToolbar {
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .dialogFooter {
+    padding: 0 10px;
+  }
+
+  .dialogFooter p {
+    font-size: 12px;
+  }
+
+  .cancelButton,
+  .attachButton {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
   }
 }
