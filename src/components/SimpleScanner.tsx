@@ -71,9 +71,13 @@ export default function SimpleScanner() {
 
   useEffect(() => {
     let mounted = true;
+    const appPath =
+      window.location.pathname
+        .replace(/\/index\.html?$/i, '')
+        .replace(/\/+$/, '') + '/';
     const resourceUrl = new URL(
       `${environment.Dynamsoft.resourcesPath.replace(/\/+$/, '')}/`,
-      window.location.href,
+      `${window.location.origin}${appPath}`,
     ).toString();
 
     Dynamsoft.DWT.ResourcesPath = resourceUrl;
