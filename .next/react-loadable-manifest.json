@@ -11,12 +11,12 @@
       "static/chunks/123.f3d27f38429d3ab5.js"
     ]
   },
-  "pages\\index.tsx -> ../components/App": {
-    "id": 7389,
+  "pages\\index.tsx -> ../components/SimpleScanner": {
+    "id": 1037,
     "files": [
+      "static/css/d2019a6b636faa6b.css",
       "static/chunks/ab550351.dad3c701676c1d52.js",
-      "static/chunks/437.4ca527174de8c3de.js",
-      "static/chunks/389.3bba194ba0efe0ed.js"
+      "static/chunks/666.2359c372df96813f.js"
     ]
   }
 }

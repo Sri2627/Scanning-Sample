@@ -1,10 +1,12 @@
 {
   "version": 1,
   "config": {
-    "env": {},
+    "env": {
+      "NEXT_PUBLIC_DWT_PRODUCT_KEY": "t0207MgYAADxVzPnr9+AESTgxeUlP6J6xaB4hciT0hkv0bh/f1UcxaUqquWsYoJZWBhmz8D6sPn97k5xBQFyav6WSr7+I//IU3ONx5eQOTmnv9OK2TnRw8i0n0eRfx7DaZq/nK/AGzKGx73b4AUiB0JcMWOxRemWIAK4BUgGk1gfUgOIodPI5nbz98zyn/y1oyckdnNLemSZIGyc6OPmWUxNEf4/mraNdQ4Ig3TkRwDVAioBvF1RIEMoBrgFSBJYsizkCKAP4BEx6Togd3QdvyUex"
+    },
     "webpack": null,
     "eslint": {
-      "ignoreDuringBuilds": false
+      "ignoreDuringBuilds": true
     },
     "typescript": {
       "ignoreBuildErrors": false,
@@ -13,7 +15,7 @@
     "typedRoutes": false,
     "distDir": ".next",
     "cleanDistDir": true,
-    "assetPrefix": "",
+    "assetPrefix": "./",
     "cacheMaxMemorySize": 52428800,
     "configOrigin": "next.config.js",
     "useFileSystemPublicRoutes": true,
@@ -91,6 +93,7 @@
     "compiler": {},
     "expireTime": 31536000,
     "staticPageGenerationTimeout": 60,
+    "output": "export",
     "modularizeImports": {
       "@mui/icons-material": {
         "transform": "@mui/icons-material/{{member}}"

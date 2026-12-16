@@ -1,2 +1,0 @@
-# Scanning-Sample
-Scanning Sample
